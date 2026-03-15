@@ -1,0 +1,68 @@
+ body {
+     background: #f8f9fa;
+ }
+
+ .hero-section {
+     background: linear-gradient(135deg, #0f172a, #1e293b, #0f766e);
+     color: white;
+     padding: 90px 0;
+ }
+
+ .hero-card {
+     background: white;
+     color: #212529;
+     border-radius: 20px;
+     padding: 30px;
+     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+ }
+
+ .section-title {
+     font-weight: 700;
+     margin-bottom: 20px;
+ }
+
+ .feature-card {
+     border: none;
+     border-radius: 16px;
+     box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+     transition: 0.3s;
+     height: 100%;
+ }
+
+ .feature-card:hover {
+     transform: translateY(-5px);
+ }
+
+ .about-section,
+ .examples-section {
+     padding: 70px 0;
+ }
+
+ .login-box {
+     background: white;
+     border-radius: 18px;
+     box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+     padding: 30px;
+ }
+
+ .cta-section {
+     background: #111827;
+     color: white;
+     padding: 60px 0;
+ }
+
+ .mini-badge {
+     display: inline-block;
+     background: #198754;
+     color: white;
+     padding: 4px 10px;
+     border-radius: 999px;
+     font-size: 0.8rem;
+ }
+
+ .footer-custom {
+     background-color: #212529;
+     color: white;
+     margin: 50px 30px 20px 30px;
+     border-radius: 12px;
+ }
