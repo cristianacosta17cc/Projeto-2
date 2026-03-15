@@ -9,11 +9,12 @@
 
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <!-- Bootstrap -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
 
     <!-- CSS personalizado -->
-     <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/index.css">
 
     <!-- Bootstrap Icons -->
@@ -22,224 +23,335 @@
 </head>
 
 <body>
+    <main>
 
-    <!-- NAVBAR -->
+        <!-- NAVBAR -->
 
-    <nav class="navbar navbar-expand-md navbar-dark bg-dark">
+        <nav class="navbar navbar-expand-md navbar-dark bg-dark">
 
-        <div class="container">
+            <div class="container">
 
-            <a class="navbar-brand d-flex align-items-center gap-2" href="#">
-                <img src="img/logotipo.png" height="36">
-                <span>Task Manager</span>
-            </a>
+                <a class="navbar-brand d-flex align-items-center gap-2" href="#">
+                    <img src="img/logotipo.png" height="36">
+                    <span>Task Manager</span>
+                </a>
 
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
-                <span class="navbar-toggler-icon"></span>
-            </button>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
 
-            <div class="collapse navbar-collapse" id="mainNav">
+                <div class="collapse navbar-collapse" id="mainNav">
 
-                <ul class="navbar-nav ms-auto align-items-md-center">
+                    <ul class="navbar-nav ms-auto align-items-md-center">
 
-                    <li class="nav-item">
-                        <a class="nav-link active" href="#">Início</a>
-                    </li>
+                        <li class="nav-item">
+                            <a class="nav-link active" href="#">Início</a>
+                        </li>
 
-                    <li class="nav-item">
-                        <a class="nav-link" href="html/sobre.html">Sobre</a>
-                    </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="html/sobre.html">Sobre</a>
+                        </li>
 
-                    <li class="nav-item">
-                        <a class="nav-link" href="html/contacts.html">Contactos</a>
-                    </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="html/contacts.html">Contactos</a>
+                        </li>
 
-                    <li class="nav-item ms-md-3 mt-2 mt-md-0">
-                        <button class="btn btn-outline-light btn-sm" data-bs-toggle="modal"
-                            data-bs-target="#loginModal">
-                            <i class="bi bi-box-arrow-in-right"></i> Login
-                        </button>
-                    </li>
+                        <li class="nav-item ms-md-3 mt-2 mt-md-0">
+                            <button class="btn btn-outline-light btn-sm" data-bs-toggle="modal"
+                                data-bs-target="#loginModal">
+                                <i class="bi bi-box-arrow-in-right"></i> Login
+                            </button>
+                        </li>
 
-                </ul>
+                    </ul>
 
+                </div>
             </div>
-        </div>
 
-    </nav>
+        </nav>
 
-    <!-- HERO -->
+        <!-- HERO -->
 
-    <section class="hero-section">
+        <section class="hero-section">
 
-        <div class="container-fluid">
+            <div class="container-fluid">
 
-            <div class="row align-items-center g-4">
+                <div class="row align-items-center g-4">
 
-                <div class="col-lg-6">
+                    <div class="col-lg-6">
 
-                    <p class="text-uppercase small fw-semibold mb-2">
-                        Gestão inteligente de tarefas
+                        <p class="text-uppercase small fw-semibold mb-2">
+                            Gestão inteligente de tarefas
+                        </p>
+
+                        <h1 class="display-4 fw-bold">
+                            Organize, acompanhe e conclua tarefas com mais facilidade
+                        </h1>
+
+                        <p class="lead mt-3">
+                            O Task Manager ajuda a planear atividades, acompanhar o progresso
+                            e melhorar a organização pessoal ou de equipa através do método Kanban.
+                        </p>
+
+                        <div class="mt-4 d-flex flex-wrap gap-2">
+
+                            <button class="btn btn-warning btn-lg" data-bs-toggle="modal" data-bs-target="#loginModal">
+                                Entrar na aplicação
+                            </button>
+
+                            <a href="#sobre-app" class="btn btn-outline-light btn-lg">
+                                Saber mais
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                    <div class="col-lg-6">
+
+                        <div class="hero-card">
+
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <h3 class="mb-0">Resumo do dia</h3>
+                                <span class="mini-badge">Online</span>
+                            </div>
+
+                            <p class="text-muted">Atualizado há 5 minutos</p>
+
+                            <p class="small text-muted mt-3">
+                                Faz login para aceder ao quadro Kanban.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+            </div>
+
+        </section>
+
+        <!-- SOBRE -->
+
+        <section id="sobre-app" class="about-section">
+
+            <div class="container">
+
+                <div class="text-center mb-5">
+
+                    <h2 class="section-title">Sobre a aplicação</h2>
+
+                    <p class="text-muted">
+                        Esta plataforma foi criada para ajudar na organização de tarefas
+                        de forma simples, visual e eficiente.
                     </p>
 
-                    <h1 class="display-4 fw-bold">
-                        Organize, acompanhe e conclua tarefas com mais facilidade
-                    </h1>
+                </div>
 
-                    <p class="lead mt-3">
-                        O Task Manager ajuda a planear atividades, acompanhar o progresso
-                        e melhorar a organização pessoal ou de equipa através do método Kanban.
-                    </p>
+                <div class="row g-4 align-items-center">
 
-                    <div class="mt-4 d-flex flex-wrap gap-2">
+                    <div class="col-lg-6">
+                        <img src="img/logotipo.png" class="img-fluid rounded shadow-sm">
+                    </div>
 
-                        <button class="btn btn-warning btn-lg" data-bs-toggle="modal" data-bs-target="#loginModal">
-                            Entrar na aplicação
-                        </button>
+                    <div class="col-lg-6">
 
-                        <a href="#sobre-app" class="btn btn-outline-light btn-lg">
-                            Saber mais
-                        </a>
+                        <h3 class="fw-bold">Para que serve o Task Manager?</h3>
+
+                        <p>
+                            O Task Manager permite criar, acompanhar e concluir tarefas
+                            através de um quadro organizado em colunas como
+                            <strong>To-Do</strong>, <strong>Doing</strong> e <strong>Done</strong>.
+                        </p>
+
+                        <ul>
+                            <li>Criar novas tarefas</li>
+                            <li>Visualizar o estado de cada tarefa</li>
+                            <li>Organizar atividades por prioridade</li>
+                            <li>Acompanhar o progresso de forma visual</li>
+                        </ul>
 
                     </div>
 
                 </div>
 
-                <div class="col-lg-6">
+            </div>
 
-                    <div class="hero-card">
+        </section>
 
-                        <div class="d-flex justify-content-between align-items-center mb-3">
-                            <h3 class="mb-0">Resumo do dia</h3>
-                            <span class="mini-badge">Online</span>
+        <!-- EXEMPLOS -->
+
+        <section class="examples-section bg-light">
+
+            <div class="container">
+
+                <div class="text-center mb-5">
+
+                    <h2 class="section-title">O que podes fazer na aplicação</h2>
+
+                </div>
+
+                <div class="row g-4">
+
+                    <div class="col-md-4">
+
+                        <div class="card feature-card p-4">
+
+                            <div class="mb-3 fs-2 text-warning">
+                                <i class="bi bi-plus-circle"></i>
+                            </div>
+
+                            <h4>Criar tarefas</h4>
+
+                            <p class="text-muted">
+                                Adiciona novas tarefas e organiza o teu trabalho.
+                            </p>
+
                         </div>
 
-                        <p class="text-muted">Atualizado há 5 minutos</p>
+                    </div>
 
-                        <p class="small text-muted mt-3">
-                            Faz login para aceder ao quadro Kanban.
+                    <div class="col-md-4">
+
+                        <div class="card feature-card p-4">
+
+                            <div class="mb-3 fs-2 text-warning">
+                                <i class="bi bi-kanban"></i>
+                            </div>
+
+                            <h4>Gerir com Kanban</h4>
+
+                            <p class="text-muted">
+                                Organiza tarefas por estado e acompanha o progresso.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <div class="col-md-4">
+
+                        <div class="card feature-card p-4">
+
+                            <div class="mb-3 fs-2 text-warning">
+                                <i class="bi bi-graph-up-arrow"></i>
+                            </div>
+
+                            <h4>Acompanhar progresso</h4>
+
+                            <p class="text-muted">
+                                Consulta resumos e acompanha a evolução das tarefas.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- SECÇÃO EXTRA -->
+
+        <section class="py-5">
+
+            <div class="container">
+
+                <div class="row g-4 align-items-center">
+
+                    <div class="col-lg-6">
+
+                        <h2 class="section-title">Exemplo de utilização</h2>
+
+                        <p>
+                            Imagina que tens de organizar um projeto escolar ou tarefas do trabalho:
+                        </p>
+
+                        <ul>
+                            <li>crias a tarefa “Fazer relatório” em To-Do</li>
+                            <li>quando começas, moves para Doing</li>
+                            <li>quando terminares, passas para Done</li>
+                        </ul>
+
+                        <p class="mb-0">
+                            Desta forma tens sempre uma visão clara do progresso das tuas tarefas.
                         </p>
 
                     </div>
 
+                    <div class="col-lg-6">
+
+                        <div class="login-box">
+
+                            <h4 class="mb-3">Acesso rápido</h4>
+
+                            <p class="text-muted">
+                                Entra na aplicação para começares a gerir as tuas tarefas.
+                            </p>
+
+                            <button class="btn btn-warning w-100" data-bs-toggle="modal" data-bs-target="#loginModal">
+                                Abrir login
+                            </button>
+
+                        </div>
+
+                    </div>
+
                 </div>
 
             </div>
-        </div>
 
-    </section>
+        </section>
 
-    <!-- SOBRE -->
 
-    <section id="sobre-app" class="about-section">
+        <!-- CTA -->
 
-        <div class="container">
+        <section class="cta-section text-center">
 
-            <div class="text-center mb-5">
+            <div class="container">
 
-                <h2 class="section-title">Sobre a aplicação</h2>
+                <h2 class="fw-bold">Pronto para começar?</h2>
 
-                <p class="text-muted">
-                    Esta plataforma foi criada para ajudar na organização de tarefas
-                    de forma simples, visual e eficiente.
+                <p class="mt-3 mb-4">
+                    Entra na aplicação e organiza o teu trabalho de forma simples e visual.
                 </p>
 
-            </div>
-
-            <div class="row g-4 align-items-center">
-
-                <div class="col-lg-6">
-                    <img src="img/logotipo.png" class="img-fluid rounded shadow-sm">
-                </div>
-
-                <div class="col-lg-6">
-
-                    <h3 class="fw-bold">Para que serve o Task Manager?</h3>
-
-                    <p>
-                        O Task Manager permite criar, acompanhar e concluir tarefas
-                        através de um quadro organizado em colunas como
-                        <strong>To-Do</strong>, <strong>Doing</strong> e <strong>Done</strong>.
-                    </p>
-
-                    <ul>
-                        <li>Criar novas tarefas</li>
-                        <li>Visualizar o estado de cada tarefa</li>
-                        <li>Organizar atividades por prioridade</li>
-                        <li>Acompanhar o progresso de forma visual</li>
-                    </ul>
-
-                </div>
+                <button class="btn btn-warning btn-lg" data-bs-toggle="modal" data-bs-target="#loginModal">
+                    Fazer login
+                </button>
 
             </div>
 
-        </div>
+        </section>
 
-    </section>
+        <!-- MODAL LOGIN -->
 
-    <!-- EXEMPLOS -->
+        <div class="modal fade" id="loginModal">
 
-    <section class="examples-section bg-light">
+            <div class="modal-dialog">
 
-        <div class="container">
+                <div class="modal-content">
 
-            <div class="text-center mb-5">
-
-                <h2 class="section-title">O que podes fazer na aplicação</h2>
-
-            </div>
-
-            <div class="row g-4">
-
-                <div class="col-md-4">
-
-                    <div class="card feature-card p-4">
-
-                        <div class="mb-3 fs-2 text-warning">
-                            <i class="bi bi-plus-circle"></i>
-                        </div>
-
-                        <h4>Criar tarefas</h4>
-
-                        <p class="text-muted">
-                            Adiciona novas tarefas e organiza o teu trabalho.
-                        </p>
-
+                    <div class="modal-header">
+                        <h5 class="modal-title">Acesso à aplicação</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
                     </div>
 
-                </div>
+                    <div class="modal-body">
 
-                <div class="col-md-4">
+                        <form onsubmit="loginUser(event)">
 
-                    <div class="card feature-card p-4">
+                            <input id="username" class="form-control mb-3" placeholder="Nome">
 
-                        <div class="mb-3 fs-2 text-warning">
-                            <i class="bi bi-kanban"></i>
-                        </div>
+                            <input id="password" type="password" class="form-control mb-3" placeholder="Password">
 
-                        <h4>Gerir com Kanban</h4>
+                            <button type="submit" class="btn btn-primary w-100">
+                                Entrar
+                            </button>
 
-                        <p class="text-muted">
-                            Organiza tarefas por estado e acompanha o progresso.
-                        </p>
-
-                    </div>
-
-                </div>
-
-                <div class="col-md-4">
-
-                    <div class="card feature-card p-4">
-
-                        <div class="mb-3 fs-2 text-warning">
-                            <i class="bi bi-graph-up-arrow"></i>
-                        </div>
-
-                        <h4>Acompanhar progresso</h4>
-
-                        <p class="text-muted">
-                            Consulta resumos e acompanha a evolução das tarefas.
-                        </p>
+                        </form>
 
                     </div>
 
@@ -249,149 +361,40 @@
 
         </div>
 
-    </section>
+        <script>
 
-    <!-- SECÇÃO EXTRA -->
+            function loginUser(event) {
 
-    <section class="py-5">
+                event.preventDefault()
 
-        <div class="container">
+                let name = document.getElementById("username").value.trim()
+                let password = document.getElementById("password").value.trim()
 
-            <div class="row g-4 align-items-center">
+                if (name === "" || password === "") {
+                    alert("Insere nome e password")
+                    return
+                }
 
-                <div class="col-lg-6">
+                localStorage.setItem("logado", "true")
+                localStorage.setItem("utilizador", name)
 
-                    <h2 class="section-title">Exemplo de utilização</h2>
+                window.location.href = "html/dashboard.html"
 
-                    <p>
-                        Imagina que tens de organizar um projeto escolar ou tarefas do trabalho:
-                    </p>
-
-                    <ul>
-                        <li>crias a tarefa “Fazer relatório” em To-Do</li>
-                        <li>quando começas, moves para Doing</li>
-                        <li>quando terminares, passas para Done</li>
-                    </ul>
-
-                    <p class="mb-0">
-                        Desta forma tens sempre uma visão clara do progresso das tuas tarefas.
-                    </p>
-
-                </div>
-
-                <div class="col-lg-6">
-
-                    <div class="login-box">
-
-                        <h4 class="mb-3">Acesso rápido</h4>
-
-                        <p class="text-muted">
-                            Entra na aplicação para começares a gerir as tuas tarefas.
-                        </p>
-
-                        <button class="btn btn-warning w-100" data-bs-toggle="modal" data-bs-target="#loginModal">
-                            Abrir login
-                        </button>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-        </div>
-
-    </section>
-
-
-    <!-- CTA -->
-
-    <section class="cta-section text-center">
-
-        <div class="container">
-
-            <h2 class="fw-bold">Pronto para começar?</h2>
-
-            <p class="mt-3 mb-4">
-                Entra na aplicação e organiza o teu trabalho de forma simples e visual.
-            </p>
-
-            <button class="btn btn-warning btn-lg" data-bs-toggle="modal" data-bs-target="#loginModal">
-                Fazer login
-            </button>
-
-        </div>
-
-    </section>
-
-    <!-- MODAL LOGIN -->
-
-    <div class="modal fade" id="loginModal">
-
-        <div class="modal-dialog">
-
-            <div class="modal-content">
-
-                <div class="modal-header">
-                    <h5 class="modal-title">Acesso à aplicação</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-                </div>
-
-                <div class="modal-body">
-
-                    <form onsubmit="loginUser(event)">
-
-                        <input id="username" class="form-control mb-3" placeholder="Nome">
-
-                        <input id="password" type="password" class="form-control mb-3" placeholder="Password">
-
-                        <button type="submit" class="btn btn-primary w-100">
-                            Entrar
-                        </button>
-
-                    </form>
-
-                </div>
-
-            </div>
-
-        </div>
-
-    </div>
-
-    <script>
-
-        function loginUser(event) {
-
-            event.preventDefault()
-
-            let name = document.getElementById("username").value.trim()
-            let password = document.getElementById("password").value.trim()
-
-            if (name === "" || password === "") {
-                alert("Insere nome e password")
-                return
             }
 
-            localStorage.setItem("logado", "true")
-            localStorage.setItem("utilizador", name)
-
-            window.location.href = "html/dashboard.html"
-
-        }
-
-    </script>
+        </script>
 
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    </main>
+    <!-- FOOTER -->
+    <footer class="footer-custom py-4 text-center">
+        <div class="container-fluid">
+            <img src="./img/mini_logo.png" alt="Logo Task Manager" height="28">
+            <p class="mt-2 mb-0">Developed by Cristiana Dionísio © 2026</p>
+        </div>
+    </footer>
 </body>
-<!-- FOOTER -->
-<footer class="footer-custom py-4 text-center">
-    <div class="container-fluid">
-        <img src="./img/mini_logo.png" alt="Logo Task Manager" height="28">
-        <p class="mt-2 mb-0">Developed by Cristiana Dionísio © 2026</p>
-    </div>
-</footer>
+
 
 </html>

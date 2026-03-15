@@ -4,11 +4,17 @@ body{
   background-color:#f8f9fa;
   margin:0;
   overflow-x:hidden;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+html, body {
+    height: 100%;
 }
 
 main{
-  background: linear-gradient(to right,#ffffff 0%,#c6e5ec 100%);
-  padding:20px;
+  background-color:#f8f9fa;
+  flex: 1;
 }
 
 a{
