@@ -1,288 +1,47 @@
+/* =========================
+   BASE
+========================= */
+
 body {
-  background-color: #f4f6f8;
-  /* Fundo cinza claro para a página */
+  background-color: #f8f9fa;
+  margin: 0;
+  overflow-x: hidden;
 }
 
 main {
-  background-color: #ffffff;
-  /* Fundo branco para o conteúdo principal */
   background: linear-gradient(to right, #ffffff 0%, #c6e5ec 100%);
   padding: 20px;
-  /* Espaçamento interno */
 }
 
 a {
   color: black;
-  /* Cor dos links */
   text-decoration: none;
-  /* Remove sublinhado */
+}
+
+.section-title {
+  font-weight: 700;
+}
+
+/* =========================
+   NAVBAR
+========================= */
+
+.navbar {
+  position: relative;
+  z-index: 1000;
 }
 
 .navbar-brand img {
   height: 60px;
-  /* Altura da imagem */
   border-radius: 10px;
-  /* Bordas arredondadas */
-  box-shadow: 2px 2px 5px rgba(255, 255, 255, 0.5);
-  /* Sombra suave */
-
-  position: relative;
-  /* Permite o movimento */
-  animation: mover 1s infinite alternate;
-  /* Animação de movimento suave */
+  box-shadow: 2px 2px 5px rgba(255,255,255,0.5);
 }
 
 .nav-item a {
   font-size: 16px;
-  /* Tamanho da fonte */
   color: #ffffff;
-  /* Cor do texto */
-
-  transform: scale(1.0);
-  /* Aumenta o tamanho do link */
+  transform: scale(1);
   transition: transform 1s ease;
-  /* Suaviza a transição */
-}
-
-/* Título principal */
-.main-title {
-  text-align: center;
-  margin-top: 40px;
-  margin-bottom: 40px;
-}
-
-/* Board Kanban */
-.task-board {
-  margin-bottom: 80px;
-}
-
-/* Colunas */
-.task-column {
-  background: #ffffff;
-  padding: 15px;
-  border-radius: 10px;
-  min-height: 350px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-}
-
-/* Cartões de tarefas */
-.task-card {
-  padding: 15px;
-  border-radius: 8px;
-  margin-bottom: 15px;
-  color: white;
-}
-
-/* Cores das tarefas */
-.todo {
-  background: #dc3545;
-}
-
-.doing {
-  background: #ffc107;
-  color: black;
-}
-
-.done {
-  background: #198754;
-}
-
-/* Botão adicionar */
-.add-task-btn {
-  position: fixed;
-  bottom: 30px;
-  right: 30px;
-  width: 60px;
-  height: 60px;
-  font-size: 30px;
-  border-radius: 50%;
-}
-
-/* ===== SOBRE ===== */
-
-#sobre {
-  background: #f8f9fa;
-  padding: 80px 20px;
-}
-
-.sobre-container {
-  max-width: 900px;
-  margin: auto;
-  text-align: center;
-}
-
-.sobre-container h2 {
-  font-size: 36px;
-  margin-bottom: 30px;
-  color: #333;
-}
-
-.sobre-container p {
-  font-size: 18px;
-  color: #555;
-  margin-bottom: 20px;
-}
-
-.sobre-container ul {
-  list-style: none;
-  padding: 0;
-  margin-top: 20px;
-}
-
-.sobre-container li {
-  background: white;
-  margin: 10px auto;
-  padding: 12px;
-  max-width: 400px;
-  border-radius: 8px;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
-  font-weight: 500;
-}
-
-/* ===== CONTACTOS ===== */
-
-#contacto {
-  background: #ffffff;
-  padding: 80px 20px;
-}
-
-.contact-container {
-  max-width: 600px;
-  margin: auto;
-  text-align: center;
-}
-
-.contact-container h2 {
-  font-size: 34px;
-  margin-bottom: 30px;
-  color: #333;
-}
-
-.contact-form {
-  display: flex;
-  flex-direction: column;
-  gap: 15px;
-}
-
-.contact-form input,
-.contact-form textarea {
-  padding: 12px;
-  border: 1px solid #ccc;
-  border-radius: 6px;
-  font-size: 16px;
-}
-
-.contact-form input:focus,
-.contact-form textarea:focus {
-  outline: none;
-  border-color: #0d6efd;
-  box-shadow: 0 0 5px rgba(13, 110, 253, 0.4);
-}
-
-.contact-form button {
-  padding: 12px;
-  border: none;
-  background: #0d6efd;
-  color: white;
-  font-size: 16px;
-  border-radius: 6px;
-  cursor: pointer;
-  transition: 0.3s;
-}
-
-.contact-form button:hover {
-  background: #0b5ed7;
-}
-
-/* ===== FOOTER ===== */
-.footer-custom {
-    background-color: #212529;
-    color: white;
-    margin: 50px 30px 20px 30px;
-    border-radius: 12px;
-}
-
-
-/* CONTACTOS */
-
-#contactos {
-  background: #f5f5f5;
-  padding: 80px 0;
-  text-align: center;
-}
-
-.titulo-contactos {
-  font-size: 40px;
-  margin-bottom: 50px;
-  color: #333;
-  font-weight: 600;
-}
-
-.contact-card {
-  background: white;
-  padding: 30px;
-  border-radius: 10px;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
-  transition: 0.3s;
-}
-
-.contact-card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
-}
-
-.contact-card h5 {
-  margin-top: 15px;
-  font-weight: 600;
-}
-
-.contact-card p {
-  color: #555;
-  margin-top: 10px;
-}
-
-.contacto-icon {
-  font-size: 40px;
-}
-
-/* cores dos icones */
-
-.whatsapp {
-  color: #25D366;
-}
-
-.email {
-  color: #0d6efd;
-}
-
-.linkedin {
-  color: #0077b5;
-}
-
-
-/* hover */
-
-.sidebar-menu a:hover {
-  background: #4a6fa5;
-}
-
-
-/* LOGIN AREA */
-
-.login-area {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin-left: 20px;
-}
-
-.user-icon {
-  font-size: 24px;
-  color: white;
-}
-
-.login-btn {
-  font-size: 14px;
 }
 
 .login-area {
@@ -297,246 +56,13 @@ a {
   color: white;
 }
 
-.carousel {
-  max-width: 800px;
-  margin: auto;
-
-
+.login-btn {
+  font-size: 14px;
 }
 
-.voltar-topo {
-  position: fixed;
-  bottom: 30px;
-  left: 30px;
-  border-radius: 50%;
-  width: 50px;
-  height: 50px;
-  font-size: 20px;
-}
-
-.navbar {
-  position: relative;
-  z-index: 1000;
-}
-
-/* side bar lateral */
-.sidebar {
-  position: fixed;
-  top: 0;
-  left: 0;
-  height: 100%;
-  width: 70px;
-  background: #111827;
-  padding-top: 20px;
-  transition: 0.3s;
-  overflow: hidden;
-}
-
-.sidebar:hover {
-  width: 220px;
-}
-
-.logo {
-  color: white;
-  text-align: center;
-  margin-bottom: 30px;
-}
-
-.menu {
-  list-style: none;
-  padding: 0;
-}
-
-.menu li {
-  margin: 10px 0;
-}
-
-.menu a {
-  display: flex;
-  align-items: center;
-  gap: 15px;
-  color: #d1d5db;
-  padding: 12px 20px;
-  text-decoration: none;
-  white-space: nowrap;
-}
-
-.menu a:hover {
-  background: #1f2937;
-  border-radius: 6px;
-}
-
-.menu i {
-  font-size: 18px;
-}
-
-.menu span {
-  opacity: 0;
-  transition: 0.3s;
-}
-
-.sidebar {
-  position: fixed;
-  top: 0;
-  left: 0;
-  height: 100vh;
-  width: 70px;
-  background: #111827;
-  padding-top: 20px;
-  transition: 0.3s;
-  overflow: hidden;
-}
-
-.sidebar:hover {
-  width: 220px;
-}
-
-.menu {
-  list-style: none;
-  padding: 0;
-}
-
-.menu li {
-  margin: 10px 0;
-}
-
-.menu a {
-  display: flex;
-  align-items: center;
-  gap: 15px;
-  color: #d1d5db;
-  padding: 12px 20px;
-  text-decoration: none;
-  white-space: nowrap;
-}
-
-.menu a:hover {
-  background: #1f2937;
-  border-radius: 6px;
-}
-
-.menu i {
-  font-size: 18px;
-}
-
-.menu span {
-  opacity: 0;
-  transition: 0.3s;
-}
-
-.sidebar:hover span {
-  opacity: 1;
-}
-
-.main-content {
-  margin-left: 70px;
-  padding: 30px;
-  transition: 0.3s;
-}
-
-.sidebar:hover~.main-content {
-  margin-left: 220px;
-}
-
-body {
-  background-color: #f8f9fa;
-  margin: 0;
-}
-
-.dashboard-hero {
-  background: linear-gradient(135deg, #0f172a, #1e293b, #0f766e);
-  color: white;
-  padding: 70px 0;
-  border-radius: 18px;
-}
-
-.summary-card {
-  background: white;
-  border-radius: 20px;
-  padding: 25px;
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
-  color: #212529;
-}
-
-.summary-mini-card {
-  background-color: #f8f9fa;
-  border-radius: 14px;
-  padding: 16px;
-  text-align: center;
-  height: 100%;
-}
-
-.summary-mini-card h4 {
-  margin: 0;
-  font-weight: 700;
-}
-
-.summary-mini-card p {
-  margin: 0;
-  color: #6c757d;
-  font-size: 0.95rem;
-}
-
-.kanban-section {
-  padding: 60px 0;
-}
-
-.kanban-column {
-  background: white;
-  border-radius: 18px;
-  padding: 20px;
-  min-height: 420px;
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
-}
-
-.kanban-column h4 {
-  font-weight: 700;
-  margin-bottom: 20px;
-}
-
-.task-card {
-  border-radius: 12px;
-  padding: 14px;
-  margin-bottom: 14px;
-  font-weight: 500;
-}
-
-.task-card strong {
-  display: block;
-  margin-bottom: 5px;
-}
-
-.task-todo {
-  background-color: #dc3545;
-  color: white;
-}
-
-.task-doing {
-  background-color: #ffc107;
-  color: #212529;
-}
-
-.task-done {
-  background-color: #198754;
-  color: white;
-}
-
-.section-title {
-  font-weight: 700;
-}
-
-
-.welcome-user {
-  font-size: 0.95rem;
-  opacity: 0.9;
-}
-
-/* SIDEBAR NOVA */
-body {
-  background-color: #f8f9fa;
-  margin: 0;
-  overflow-x: hidden;
-}
+/* =========================
+   SIDEBAR
+========================= */
 
 .sidebar {
   position: fixed;
@@ -597,28 +123,188 @@ body {
   opacity: 1;
 }
 
+/* =========================
+   MAIN CONTENT
+========================= */
+
 .main-content {
   margin-left: 70px;
   padding: 30px;
-  transition: margin-left 0.3s ease;
   min-height: calc(100vh - 56px);
+  transition: margin-left 0.3s ease;
 }
 
-.sidebar:hover~.main-content {
+.sidebar:hover ~ .main-content {
   margin-left: 220px;
 }
 
+/* =========================
+   DASHBOARD
+========================= */
+
 .dashboard-hero {
-  background: linear-gradient(135deg, #0f172a, #1e293b, #0f766e);
+  background: linear-gradient(135deg,#0f172a,#1e293b,#0f766e);
   color: white;
   padding: 60px 40px;
   border-radius: 18px;
   margin-bottom: 50px;
 }
 
+.summary-card {
+  background: white;
+  border-radius: 20px;
+  padding: 25px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+  color: #212529;
+}
+
+.summary-mini-card {
+  background-color: #f8f9fa;
+  border-radius: 14px;
+  padding: 16px;
+  text-align: center;
+  height: 100%;
+}
+
+.summary-mini-card h4 {
+  margin: 0;
+  font-weight: 700;
+}
+
+.summary-mini-card p {
+  margin: 0;
+  color: #6c757d;
+  font-size: 0.95rem;
+}
+
+.welcome-user {
+  font-size: 0.95rem;
+  opacity: 0.9;
+}
+
+/* =========================
+   KANBAN
+========================= */
+
 .kanban-section {
   padding: 20px 0 60px;
 }
+
+.kanban-column {
+  background: white;
+  border-radius: 18px;
+  padding: 20px;
+  min-height: 420px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+}
+
+.kanban-column h4 {
+  font-weight: 700;
+  margin-bottom: 20px;
+}
+
+.task-card {
+  border-radius: 12px;
+  padding: 14px;
+  margin-bottom: 14px;
+  font-weight: 500;
+}
+
+.task-card strong {
+  display: block;
+  margin-bottom: 5px;
+}
+
+.task-todo {
+  background-color: #dc3545;
+  color: white;
+}
+
+.task-doing {
+  background-color: #ffc107;
+  color: #212529;
+}
+
+.task-done {
+  background-color: #198754;
+  color: white;
+}
+
+/* =========================
+   CONTACTOS
+========================= */
+
+#contactos {
+  background: #f5f5f5;
+  padding: 80px 0;
+  text-align: center;
+}
+
+.titulo-contactos {
+  font-size: 40px;
+  margin-bottom: 50px;
+  color: #333;
+  font-weight: 600;
+}
+
+.contact-card {
+  background: white;
+  padding: 30px;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  transition: 0.3s;
+}
+
+.contact-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+.contact-card h5 {
+  margin-top: 15px;
+  font-weight: 600;
+}
+
+.contact-card p {
+  color: #555;
+  margin-top: 10px;
+}
+
+.contacto-icon {
+  font-size: 40px;
+}
+
+.whatsapp { color: #25D366; }
+.email { color: #0d6efd; }
+.linkedin { color: #0077b5; }
+
+/* =========================
+   BOTÕES FIXOS
+========================= */
+
+.add-task-btn {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  width: 60px;
+  height: 60px;
+  font-size: 30px;
+  border-radius: 50%;
+}
+
+.voltar-topo {
+  position: fixed;
+  bottom: 30px;
+  left: 30px;
+  border-radius: 50%;
+  width: 50px;
+  height: 50px;
+  font-size: 20px;
+}
+
+/* =========================
+   FOOTER
+========================= */
 
 footer {
   background-color: #212529;
@@ -627,17 +313,23 @@ footer {
   border-radius: 12px;
 }
 
-@media (max-width: 768px) {
-  .sidebar {
-    display: none;
+/* =========================
+   RESPONSIVO
+========================= */
+
+@media (max-width:768px){
+
+  .sidebar{
+    display:none;
   }
 
-  .main-content {
-    margin-left: 0;
-    padding: 20px;
+  .main-content{
+    margin-left:0;
+    padding:20px;
   }
 
-  .dashboard-hero {
-    padding: 40px 20px;
+  .dashboard-hero{
+    padding:40px 20px;
   }
+
 }
