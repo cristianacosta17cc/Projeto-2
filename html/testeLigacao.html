@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="pt-pt">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Lista de Tarefas</title>
+
+  </head>
+  <body>
+    <h1>Tarefas</h1>
+    <div id="lista-tarefas">Carregando tarefas...</div>
+    <p id="teste"></p>
+    <script>
+        // Função para testar a ligação à base de dados
+        async function testarLigacao() {
+            try {
+                const response = await fetch('../api/teste.php');
+                if (response.ok) {
+                    const html = await response.text();
+                    document.getElementById('lista-tarefas').innerHTML = html;
+                } else {
+                    document.getElementById('lista-tarefas').innerHTML = 'Erro ao conectar: ' + response.status;
+                }
+            } catch (error) {
+                document.getElementById('lista-tarefas').innerHTML = 'Erro: ' + error.message;
+            }
+        }
+
+        // Executar o teste ao carregar a página
+        window.onload = testarLigacao;
+    </script>
+  </body>
+</html>
