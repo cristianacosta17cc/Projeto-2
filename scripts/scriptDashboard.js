@@ -658,21 +658,21 @@ function updateTaskCounters() {
 }
 
 function renderTasks() {
-    let filteredTasks = tasks;
+    // let filteredTasks = tasks;
 
-    if (currentFilter !== "all") {
-        filteredTasks = tasks.filter(task => task.estado === currentFilter);
-    }
+    // if (currentFilter !== "all") {
+    //     filteredTasks = tasks.filter(task => task.estado === currentFilter);
+    // }
 
-    const todoTasks = filteredTasks.filter(task => task.estado === "todo");
-    const doingTasks = filteredTasks.filter(task => task.estado === "doing");
-    const doneTasks = filteredTasks.filter(task => task.estado === "done");
+    // const todoTasks = filteredTasks.filter(task => task.estado === "todo");
+    // const doingTasks = filteredTasks.filter(task => task.estado === "doing");
+    // const doneTasks = filteredTasks.filter(task => task.estado === "done");
 
-    if (todoList) renderColumn(todoList, todoTasks);
-    if (doingList) renderColumn(doingList, doingTasks);
-    if (doneList) renderColumn(doneList, doneTasks);
+    // if (todoList) renderColumn(todoList, todoTasks);
+    // if (doingList) renderColumn(doingList, doingTasks);
+    // if (doneList) renderColumn(doneList, doneTasks);
 
-    updateTaskCounters();
+    // updateTaskCounters();
 }
 
 function clearTaskForm() {
@@ -701,16 +701,16 @@ if (taskModal) {
 }
 
 // Evento do botão de nova tarefa
-const openTaskModalSidebarBtn = document.getElementById("openTaskModalSidebar");
+// const openTaskModalSidebarBtn = document.getElementById("openTaskModalSidebar");
 
-if (openTaskModalSidebarBtn) {
-    openTaskModalSidebarBtn.addEventListener("click", (event) => {
-        event.preventDefault();
-        clearTaskForm();
-        if (modalTitle) modalTitle.textContent = "Nova tarefa";
-        openTaskModal();
-    });
-}
+// if (openTaskModalSidebarBtn) {
+//     openTaskModalSidebarBtn.addEventListener("click", (event) => {
+//         event.preventDefault();
+//         clearTaskForm();
+//         if (modalTitle) modalTitle.textContent = "Nova tarefa";
+//         openTaskModal();
+//     });
+// }
 
 // Filtros de tarefas
 const filterButtons = document.querySelectorAll(".filter-btn");
