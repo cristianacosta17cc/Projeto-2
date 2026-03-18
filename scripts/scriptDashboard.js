@@ -618,19 +618,45 @@ renderCharts();
 renderAgents();
 renderSumary();
 
-// Sidebar //
-//const openTaskModalBtn = document.getElementById("openTaskModal");
-//const openTaskModalSidebarBtn = document.getElementById("openTaskModalSidebar");
-//const openTaskModalSidebarBtn = document.getElementById("openTaskModalSidebar");
+// Variáveis do Kanban
+const todoList = document.getElementById("todoList");
+const doingList = document.getElementById("doingList");
+const doneList = document.getElementById("doneList");
+const modalTitle = document.getElementById("modalTitle");
+const taskModal = document.getElementById("taskModal");
+const closeTaskModalBtn = document.getElementById("closeTaskModal");
 
-//if (openTaskModalSidebarBtn) {
-  //  openTaskModalSidebarBtn.addEventListener("click", () => {
-    //    clearTaskForm();
-      //  modalTitle.textContent = "Nova tarefa";
-        //openTaskModal();
-    //});
-//}
+let tasks = JSON.parse(localStorage.getItem("tasks")) || [];
 let currentFilter = "all";
+
+// Funções do Kanban
+function renderColumn(column, colTasks) {
+    if (!column) return;
+    column.innerHTML = "";
+    colTasks.forEach(task => {
+        const taskEl = document.createElement("div");
+        taskEl.className = `task-card task-${task.estado}`;
+        taskEl.innerHTML = `<strong>${task.titulo}</strong><p>${task.descricao || ""}</p>`;
+        column.appendChild(taskEl);
+    });
+}
+
+function updateTaskCounters() {
+    const todoCount = tasks.filter(t => t.estado === "todo").length;
+    const doingCount = tasks.filter(t => t.estado === "doing").length;
+    const doneCount = tasks.filter(t => t.estado === "done").length;
+
+    const todoCountEl = document.getElementById("todoCount");
+    const doingCountEl = document.getElementById("doingCount");
+    const doneCountEl = document.getElementById("doneCount");
+    const totalCountEl = document.getElementById("totalCount");
+
+    if (todoCountEl) todoCountEl.textContent = todoCount;
+    if (doingCountEl) doingCountEl.textContent = doingCount;
+    if (doneCountEl) doneCountEl.textContent = doneCount;
+    if (totalCountEl) totalCountEl.textContent = todoCount + doingCount + doneCount;
+}
+
 function renderTasks() {
     let filteredTasks = tasks;
 
@@ -642,45 +668,56 @@ function renderTasks() {
     const doingTasks = filteredTasks.filter(task => task.estado === "doing");
     const doneTasks = filteredTasks.filter(task => task.estado === "done");
 
-    renderColumn(todoList, todoTasks);
-    renderColumn(doingList, doingTasks);
-    renderColumn(doneList, doneTasks);
+    if (todoList) renderColumn(todoList, todoTasks);
+    if (doingList) renderColumn(doingList, doingTasks);
+    if (doneList) renderColumn(doneList, doneTasks);
 
     updateTaskCounters();
 }
-const filterButtons = document.querySelectorAll(".filter-btn");
 
-filterButtons.forEach(button => {
-    button.addEventListener("click", () => {
-        currentFilter = button.dataset.filter;
-
-        filterButtons.forEach(btn => btn.classList.remove("active-filter"));
-        button.classList.add("active-filter");
-
-        renderTasks();
-    });
-});
-const defaultFilterBtn = document.querySelector('.filter-btn[data-filter="all"]');
-if (defaultFilterBtn) {
-    defaultFilterBtn.classList.add("active-filter");
+function clearTaskForm() {
+    document.getElementById("taskTitulo").value = "";
+    document.getElementById("taskDescricao").value = "";
+    document.getElementById("taskEstado").value = "todo";
 }
 
+function openTaskModal() {
+    if (taskModal) taskModal.classList.remove("d-none");
+}
+
+function closeTaskModal() {
+    if (taskModal) taskModal.classList.add("d-none");
+}
+
+// Event listeners do Modal
+if (closeTaskModalBtn) {
+    closeTaskModalBtn.addEventListener("click", closeTaskModal);
+}
+
+if (taskModal) {
+    taskModal.addEventListener("click", (e) => {
+        if (e.target === taskModal) closeTaskModal();
+    });
+}
+
+// Evento do botão de nova tarefa
 const openTaskModalSidebarBtn = document.getElementById("openTaskModalSidebar");
-const filterButtons = document.querySelectorAll(".filter-btn");
 
 if (openTaskModalSidebarBtn) {
     openTaskModalSidebarBtn.addEventListener("click", (event) => {
         event.preventDefault();
         clearTaskForm();
-        modalTitle.textContent = "Nova tarefa";
+        if (modalTitle) modalTitle.textContent = "Nova tarefa";
         openTaskModal();
     });
 }
 
+// Filtros de tarefas
+const filterButtons = document.querySelectorAll(".filter-btn");
+
 filterButtons.forEach(button => {
     button.addEventListener("click", (event) => {
         event.preventDefault();
-
         currentFilter = button.dataset.filter;
 
         filterButtons.forEach(btn => btn.classList.remove("active-filter"));
@@ -689,3 +726,11 @@ filterButtons.forEach(button => {
         renderTasks();
     });
 });
+
+const defaultFilterBtn = document.querySelector('.filter-btn[data-filter="all"]');
+if (defaultFilterBtn) {
+    defaultFilterBtn.classList.add("active-filter");
+}
+
+// Inicializar tarefas
+renderTasks();
