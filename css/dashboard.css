@@ -1,102 +1,102 @@
 /* HERO */
 
-.dashboard-hero{
-  background:linear-gradient(135deg,#0f172a,#1e293b,#0f766e);
-  color:white;
-  padding:60px 40px;
-  border-radius:18px;
-  margin-bottom:50px;
+.dashboard-hero {
+  background: linear-gradient(135deg, #0f172a, #1e293b, #0f766e);
+  color: white;
+  padding: 60px 40px;
+  border-radius: 18px;
+  margin-bottom: 50px;
 }
 
 /* SUMMARY */
 
-.summary-card{
-  background:white;
-  border-radius:20px;
-  padding:25px;
-  box-shadow:0 10px 25px rgba(0,0,0,0.12);
+.summary-card {
+  background: white;
+  border-radius: 20px;
+  padding: 25px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
 }
 
 .summary-mini-card {
-    background-color: #f8f9fa;
-    border-radius: 14px;
-    padding: 16px;
-    text-align: center;
-    height: 100%;
+  background-color: #f8f9fa;
+  border-radius: 14px;
+  padding: 16px;
+  text-align: center;
+  height: 100%;
 }
 
 .summary-mini-card h4 {
-    margin: 0;
-    font-weight: 700;
+  margin: 0;
+  font-weight: 700;
 }
 
 .summary-mini-card p {
-    margin: 0;
-    color: #6c757d;
-    font-size: 0.95rem;
+  margin: 0;
+  color: #6c757d;
+  font-size: 0.95rem;
 }
 
 /* KANBAN */
 
 .kanban-section {
-    padding: 60px 0;
+  padding: 60px 0;
 }
 
 .kanban-column {
-    background: white;
-    border-radius: 18px;
-    padding: 20px;
-    min-height: 420px;
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+  background: white;
+  border-radius: 18px;
+  padding: 20px;
+  min-height: 420px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
 }
 
 .kanban-column h4 {
-    font-weight: 700;
-    margin-bottom: 20px;
+  font-weight: 700;
+  margin-bottom: 20px;
 }
 
 .task-card {
-    border-radius: 12px;
-    padding: 14px;
-    margin-bottom: 14px;
-    font-weight: 500;
+  border-radius: 12px;
+  padding: 14px;
+  margin-bottom: 14px;
+  font-weight: 500;
 }
 
 .task-card strong {
-    display: block;
-    margin-bottom: 5px;
+  display: block;
+  margin-bottom: 5px;
 }
 
 .task-todo {
-    background-color: #dc3545;
-    color: white;
+  background-color: #dc3545;
+  color: white;
 }
 
 .task-doing {
-    background-color: #ffc107;
-    color: #212529;
+  background-color: #ffc107;
+  color: #212529;
 }
 
 .task-done {
-    background-color: #198754;
-    color: white;
+  background-color: #198754;
+  color: white;
 }
 
 /* BOTÕES */
 
-.add-task-btn{
-  position:fixed;
-  bottom:30px;
-  right:30px;
-  width:60px;
-  height:60px;
-  border-radius:50%;
+.add-task-btn {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
 }
 
-.voltar-topo{
-  position:fixed;
-  bottom:30px;
-  left:30px;
+.voltar-topo {
+  position: fixed;
+  bottom: 30px;
+  left: 30px;
 }
 
 
@@ -339,4 +339,137 @@ canvas {
   margin: 4px 0;
   color: #6b7280;
   font-size: 14px;
+}
+
+
+/* Sidebar */
+.menu-divider {
+    padding: 14px 20px 6px;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: rgba(255, 255, 255, 0.55);
+    font-weight: 700;
+}
+
+.sidebar-link-action {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+}
+
+.sidebar-link-action.active-filter {
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 10px;
+}
+.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 2000;
+}
+:root {
+    --navbar-height: 74px;
+    --sidebar-collapsed: 72px;
+    --sidebar-expanded: 240px;
+}
+
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 2000;
+}
+
+main {
+    padding-top: var(--navbar-height);
+}
+
+.app-sidebar {
+    position: fixed;
+    top: var(--navbar-height);
+    left: 0;
+    width: var(--sidebar-collapsed);
+    height: calc(100vh - var(--navbar-height));
+    background: #071738;
+    z-index: 1500;
+    overflow: hidden;
+    transition: width 0.28s ease;
+}
+
+.app-sidebar:hover {
+    width: var(--sidebar-expanded);
+}
+
+.sidebar-inner {
+    width: var(--sidebar-expanded);
+    height: 100%;
+}
+
+.app-sidebar .nav {
+    height: 100%;
+}
+
+.app-sidebar .nav-link {
+    min-height: 46px;
+    border-radius: 12px;
+    white-space: nowrap;
+    transition: background-color 0.2s ease;
+}
+
+.app-sidebar .nav-link:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.sidebar-label {
+    opacity: 0;
+    transition: opacity 0.18s ease;
+    font-size: 0.95rem;
+}
+
+.app-sidebar:hover .sidebar-label {
+    opacity: 1;
+}
+
+.sidebar-section-title {
+    font-size: 0.72rem;
+    letter-spacing: 1px;
+    color: rgba(255, 255, 255, 0.5);
+    white-space: nowrap;
+    opacity: 0;
+    transition: opacity 0.18s ease;
+}
+
+.app-sidebar:hover .sidebar-section-title {
+    opacity: 1;
+}
+
+.app-content {
+    margin-left: var(--sidebar-collapsed);
+    padding: 24px;
+}
+
+.footer-custom {
+    margin-left: var(--sidebar-collapsed);
+}
+
+.filter-btn.active-filter {
+    background: rgba(255, 255, 255, 0.14);
+}
+
+@media (max-width: 768px) {
+    :root {
+        --navbar-height: 70px;
+        --sidebar-collapsed: 64px;
+        --sidebar-expanded: 210px;
+    }
+
+    .app-content {
+        padding: 18px;
+    }
+
+    .footer-custom {
+        margin-left: var(--sidebar-collapsed);
+    }
 }

@@ -617,3 +617,75 @@ setupFilters();
 renderCharts();
 renderAgents();
 renderSumary();
+
+// Sidebar //
+//const openTaskModalBtn = document.getElementById("openTaskModal");
+//const openTaskModalSidebarBtn = document.getElementById("openTaskModalSidebar");
+//const openTaskModalSidebarBtn = document.getElementById("openTaskModalSidebar");
+
+//if (openTaskModalSidebarBtn) {
+  //  openTaskModalSidebarBtn.addEventListener("click", () => {
+    //    clearTaskForm();
+      //  modalTitle.textContent = "Nova tarefa";
+        //openTaskModal();
+    //});
+//}
+let currentFilter = "all";
+function renderTasks() {
+    let filteredTasks = tasks;
+
+    if (currentFilter !== "all") {
+        filteredTasks = tasks.filter(task => task.estado === currentFilter);
+    }
+
+    const todoTasks = filteredTasks.filter(task => task.estado === "todo");
+    const doingTasks = filteredTasks.filter(task => task.estado === "doing");
+    const doneTasks = filteredTasks.filter(task => task.estado === "done");
+
+    renderColumn(todoList, todoTasks);
+    renderColumn(doingList, doingTasks);
+    renderColumn(doneList, doneTasks);
+
+    updateTaskCounters();
+}
+const filterButtons = document.querySelectorAll(".filter-btn");
+
+filterButtons.forEach(button => {
+    button.addEventListener("click", () => {
+        currentFilter = button.dataset.filter;
+
+        filterButtons.forEach(btn => btn.classList.remove("active-filter"));
+        button.classList.add("active-filter");
+
+        renderTasks();
+    });
+});
+const defaultFilterBtn = document.querySelector('.filter-btn[data-filter="all"]');
+if (defaultFilterBtn) {
+    defaultFilterBtn.classList.add("active-filter");
+}
+
+const openTaskModalSidebarBtn = document.getElementById("openTaskModalSidebar");
+const filterButtons = document.querySelectorAll(".filter-btn");
+
+if (openTaskModalSidebarBtn) {
+    openTaskModalSidebarBtn.addEventListener("click", (event) => {
+        event.preventDefault();
+        clearTaskForm();
+        modalTitle.textContent = "Nova tarefa";
+        openTaskModal();
+    });
+}
+
+filterButtons.forEach(button => {
+    button.addEventListener("click", (event) => {
+        event.preventDefault();
+
+        currentFilter = button.dataset.filter;
+
+        filterButtons.forEach(btn => btn.classList.remove("active-filter"));
+        button.classList.add("active-filter");
+
+        renderTasks();
+    });
+});

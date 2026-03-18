@@ -62,389 +62,467 @@
         </nav>
 
         <!-- SIDEBAR NOVA -->
-        <div class="sidebar">
-            <ul class="menu">
-                <li>
-                    <a href="../index.html">
-                        <i class="bi bi-house"></i>
-                        <span>Início</span>
-                    </a>
-                </li>
+<div class="app-sidebar bg-dark text-white position-fixed start-0">
+    <div class="sidebar-inner d-flex flex-column h-100">
+        <ul class="nav nav-pills flex-column w-100 h-100 pt-3">
 
-                <li>
-                    <a href="#">
-                        <i class="bi bi-kanban"></i>
-                        <span>Dashboard</span>
-                    </a>
-                </li>
+            <li class="nav-item mb-2">
+                <a href="../index.html" class="nav-link text-white d-flex align-items-center gap-3 px-3">
+                    <i class="bi bi-house fs-5"></i>
+                    <span class="sidebar-label">Início</span>
+                </a>
+            </li>
 
-                <li>
-                    <a href="sobre.html">
-                        <i class="bi bi-info-circle"></i>
-                        <span>Sobre</span>
-                    </a>
-                </li>
+            <li class="nav-item mb-2">
+                <a href="#" class="nav-link text-white d-flex align-items-center gap-3 px-3">
+                    <i class="bi bi-kanban fs-5"></i>
+                    <span class="sidebar-label">Dashboard</span>
+                </a>
+            </li>
 
-                <li>
-                    <a href="contacts.html">
-                        <i class="bi bi-envelope"></i>
-                        <span>Contactos</span>
-                    </a>
-                </li>
-            </ul>
-        </div>
+            <li class="sidebar-section-title px-3 mt-3 mb-2">KANBAN</li>
+
+            <li class="nav-item mb-2">
+                <a href="../html/Tarefas.html" id="openTaskModalSidebar" class="nav-link text-white d-flex align-items-center gap-3 px-3">
+                    <i class="bi bi-plus-circle fs-5"></i>
+                    <span class="sidebar-label">Nova tarefa</span>
+                </a>
+            </li>
+
+            <li class="nav-item mb-2">
+                <a href="#" class="nav-link text-white d-flex align-items-center gap-3 px-3 filter-btn" data-filter="all">
+                    <i class="bi bi-list-task fs-5"></i>
+                    <span class="sidebar-label">Todas as tarefas</span>
+                </a>
+            </li>
+
+            <li class="mt-auto nav-item mb-2">
+                <a href="../html/sobre.html" class="nav-link text-white d-flex align-items-center gap-3 px-3">
+                    <i class="bi bi-info-circle fs-5"></i>
+                    <span class="sidebar-label">Sobre</span>
+                </a>
+            </li>
+
+            <li class="nav-item mb-3">
+                <a href="../html/contacts.html" class="nav-link text-white d-flex align-items-center gap-3 px-3">
+                    <i class="bi bi-envelope fs-5"></i>
+                    <span class="sidebar-label">Contactos</span>
+                </a>
+            </li>
+
+        </ul>
+    </div>
+</div>
 
         <!-- CONTEÚDO -->
-        <div class="main-content">
+        <div class="flex-grow-1" style="margin-left: 80px;">
+            <div class="main-content">
 
-            <!-- TOPO -->
-            <section class="dashboard-hero">
+                <!-- TOPO -->
+                <section class="dashboard-hero">
+                    <div class="container">
+                        <div class="row align-items-center g-4">
+                            <div class="col-lg-6">
+                                <p class="text-uppercase small fw-semibold mb-2">Painel de controlo</p>
+                                <h1 class="display-5 fw-bold">Dashboard do Task Manager</h1>
+                                <p class="lead mt-3">
+                                    Organiza, acompanha e conclui tarefas de forma mais visual,
+                                    simples e eficiente.
+                                </p>
+                                <p class="welcome-user mb-0">
+                                    Bem-vinda, <span id="nomeUtilizador">Utilizador</span>.
+                                </p>
+                            </div>
+
+                            <div class="col-lg-6">
+                                <div class="summary-card">
+                                    <div class="d-flex justify-content-between align-items-center mb-3">
+                                        <h3 class="mb-0">Resumo do dia</h3>
+                                        <span class="badge text-bg-success">Online</span>
+                                    </div>
+
+                                    <p class="text-muted">Atualizado automaticamente</p>
+
+                                    <div class="row g-3 mt-1">
+                                        <div class="col-6">
+                                            <div class="summary-mini-card">
+                                                <h4 id="totalCount">4</h4>
+                                                <p>Total de tarefas</p>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-6">
+                                            <div class="summary-mini-card">
+                                                <h4 id="doingCount">1</h4>
+                                                <p>Em progresso</p>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-6">
+                                            <div class="summary-mini-card">
+                                                <h4 id="doneCount">1</h4>
+                                                <p>Concluídas</p>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-6">
+                                            <div class="summary-mini-card">
+                                                <h4 id="todoCount">2</h4>
+                                                <p>Por iniciar</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- KANBAN -->
+                <section class="kanban-section">
+                    <div class="container-fluid">
+                        <div class="text-center mb-5">
+                            <h2 class="section-title">Quadro Kanban</h2>
+                            <p class="text-muted">Acompanha o estado das tuas tarefas.</p>
+                        </div>
+
+                        <div class="row g-4">
+                            <div class="col-md-4">
+                                <div class="kanban-column">
+                                    <h4 class="text-center">To-Do</h4>
+
+                                    <div id="todoList">
+                                        <div class="task-card task-todo">
+                                            <strong>Tarefa 1</strong>
+                                            Preparar relatório mensal
+                                        </div>
+
+                                        <div class="task-card task-todo">
+                                            <strong>Tarefa 2</strong>
+                                            Reunião com a equipa
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-md-4">
+                                <div class="kanban-column">
+                                    <h4 class="text-center">Doing</h4>
+
+                                    <div id="doingList">
+                                        <div class="task-card task-doing">
+                                            <strong>Tarefa 3</strong>
+                                            Desenvolvimento do website
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-md-4">
+                                <div class="kanban-column">
+                                    <h4 class="text-center">Done</h4>
+
+                                    <div id="doneList">
+                                        <div class="task-card task-done">
+                                            <strong>Tarefa 4</strong>
+                                            Atualização da base de dados
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- DASHBOARD CALL CENTER -->
+            <section class="py-4">
                 <div class="container">
-                    <div class="row align-items-center g-4">
-                        <div class="col-lg-6">
-                            <p class="text-uppercase small fw-semibold mb-2">Painel de controlo</p>
-                            <h1 class="display-5 fw-bold">Dashboard do Task Manager</h1>
-                            <p class="lead mt-3">
-                                Organiza, acompanha e conclui tarefas de forma mais visual,
-                                simples e eficiente.
-                            </p>
-                            <p class="welcome-user mb-0">
-                                Bem-vinda, <span id="nomeUtilizador">Utilizador</span>.
-                            </p>
+
+                    <div class="dashboard-header mb-4">
+                        <div>
+                            <h1 class="fw-bold mb-1">Dashboard</h1>
+                            <p class="text-muted mb-0">Visão geral do desempenho diário das chamadas</p>
                         </div>
+                        <div class="dashboard-user">
+                            <span class="badge bg-primary-subtle text-primary-emphasis fs-6 px-3 py-2">
+                                <i class="bi bi-person-circle me-1"></i>
+                                <span id="userEmail">Utilizador</span>
+                            </span>
+                        </div>
+                    </div>
 
-                        <div class="col-lg-6">
-                            <div class="summary-card">
-                                <div class="d-flex justify-content-between align-items-center mb-3">
-                                    <h3 class="mb-0">Resumo do dia</h3>
-                                    <span class="badge text-bg-success">Online</span>
+                    <!-- MÉTRICAS -->
+                    <div class="row g-4 mb-4">
+
+                        <div class="col-sm-6 col-xl-3">
+                            <div class="metric-card">
+                                <div class="metric-icon bg-primary-subtle text-primary">
+                                    <i class="bi bi-telephone-inbound-fill"></i>
                                 </div>
-
-                                <p class="text-muted">Atualizado automaticamente</p>
-
-                                <div class="row g-3 mt-1">
-                                    <div class="col-6">
-                                        <div class="summary-mini-card">
-                                            <h4 id="totalCount">4</h4>
-                                            <p>Total de tarefas</p>
-                                        </div>
-                                    </div>
-
-                                    <div class="col-6">
-                                        <div class="summary-mini-card">
-                                            <h4 id="doingCount">1</h4>
-                                            <p>Em progresso</p>
-                                        </div>
-                                    </div>
-
-                                    <div class="col-6">
-                                        <div class="summary-mini-card">
-                                            <h4 id="doneCount">1</h4>
-                                            <p>Concluídas</p>
-                                        </div>
-                                    </div>
-
-                                    <div class="col-6">
-                                        <div class="summary-mini-card">
-                                            <h4 id="todoCount">2</h4>
-                                            <p>Por iniciar</p>
-                                        </div>
-                                    </div>
+                                <div>
+                                    <p class="metric-label">Chamadas Inbound</p>
+                                    <h3 id="inboundCount" class="metric-value">0</h3>
                                 </div>
                             </div>
                         </div>
+
+                        <div class="col-sm-6 col-xl-3">
+                            <div class="metric-card">
+                                <div class="metric-icon bg-warning-subtle text-warning">
+                                    <i class="bi bi-telephone-outbound-fill"></i>
+                                </div>
+                                <div>
+                                    <p class="metric-label">Chamadas Outbound</p>
+                                    <h3 id="outboundCount" class="metric-value">0</h3>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-sm-6 col-xl-3">
+                            <div class="metric-card">
+                                <div class="metric-icon bg-info-subtle text-info">
+                                    <i class="bi bi-hourglass-split"></i>
+                                </div>
+                                <div>
+                                    <p class="metric-label">Tempo médio de espera</p>
+                                    <h3 id="avgWait" class="metric-value">0s</h3>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-sm-6 col-xl-3">
+                            <div class="metric-card">
+                                <div class="metric-icon bg-success-subtle text-success">
+                                    <i class="bi bi-star-fill"></i>
+                                </div>
+                                <div>
+                                    <p class="metric-label">Satisfação do cliente</p>
+                                    <h3 id="avgSatisfaction" class="metric-value">0</h3>
+                                </div>
+                            </div>
+                        </div>
+
                     </div>
+
+                    <div class="row g-4 mb-4">
+
+                        <div class="col-sm-6 col-xl-3">
+                            <div class="metric-card">
+                                <div class="metric-icon bg-success-subtle text-success">
+                                    <i class="bi bi-check-circle-fill"></i>
+                                </div>
+                                <div>
+                                    <p class="metric-label">Chamadas atendidas</p>
+                                    <h3 id="answeredCount" class="metric-value">0</h3>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-sm-6 col-xl-3">
+                            <div class="metric-card">
+                                <div class="metric-icon bg-danger-subtle text-danger">
+                                    <i class="bi bi-x-circle-fill"></i>
+                                </div>
+                                <div>
+                                    <p class="metric-label">Chamadas perdidas</p>
+                                    <h3 id="missedCount" class="metric-value">0</h3>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-sm-6 col-xl-3">
+                            <div class="metric-card">
+                                <div class="metric-icon bg-secondary-subtle text-secondary">
+                                    <i class="bi bi-telephone-fill"></i>
+                                </div>
+                                <div>
+                                    <p class="metric-label">Total de chamadas</p>
+                                    <h3 id="totalCalls" class="metric-value">0</h3>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-sm-6 col-xl-3">
+                            <div class="metric-card">
+                                <div class="metric-icon bg-dark-subtle text-dark">
+                                    <i class="bi bi-clock-history"></i>
+                                </div>
+                                <div>
+                                    <p class="metric-label">Duração média</p>
+                                    <h3 id="avgDuration" class="metric-value">0m</h3>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- GRÁFICOS -->
+                    <div class="row g-4 mb-4">
+
+                        <div class="col-lg-8">
+                            <div class="dashboard-card h-100">
+                                <div class="card-header-custom">
+                                    <h4>Chamadas por dia</h4>
+                                    <span class="mini-chip">Últimos 7 dias</span>
+                                </div>
+                                <canvas id="callsPerDayChart"></canvas>
+                            </div>
+                        </div>
+
+                        <div class="col-lg-4">
+                            <div class="dashboard-card h-100">
+                                <div class="card-header-custom">
+                                    <h4>Atendidas vs Perdidas</h4>
+                                    <span class="mini-chip">Hoje</span>
+                                </div>
+                                <canvas id="callStatusChart"></canvas>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- AGENTES + RESUMO -->
+                    <div class="row g-4 mt-4 mb-4">
+
+                        <div class="col-lg-6">
+                            <div class="dashboard-card h-100">
+                                <div class="card-header-custom">
+                                    <h4>Agentes</h4>
+                                    <span class="mini-chip">Desempenho</span>
+                                </div>
+                                <div id="agentsList" class="agents-list"></div>
+                            </div>
+                        </div>
+
+                        <div class="col-lg-6">
+                            <div class="dashboard-card h-100">
+                                <div class="card-header-custom">
+                                    <h4>Resumo do dia</h4>
+                                    <span class="mini-chip">Automático</span>
+                                </div>
+                                <div id="dailySummary" class="summary-box"></div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- HISTÓRICO DE CHAMADAS -->
+                    <div class="dashboard-card mt-4">
+                        <div class="card-header-custom">
+                            <h4>Histórico de chamadas</h4>
+                            <span class="mini-chip">Dados simulados</span>
+                        </div>
+
+                        <div class="row g-3 mb-4">
+                            <div class="col-md-3">
+                                <input type="text" id="searchInput" class="form-control"
+                                    placeholder="Pesquisar cliente ou número">
+                            </div>
+
+                            <div class="col-md-3">
+                                <select id="filterType" class="form-select">
+                                    <option value="">Todos os tipos</option>
+                                    <option value="inbound">Inbound</option>
+                                    <option value="outbound">Outbound</option>
+                                </select>
+                            </div>
+
+                            <div class="col-md-3">
+                                <select id="filterStatus" class="form-select">
+                                    <option value="">Todos os estados</option>
+                                    <option value="Atendida">Atendida</option>
+                                    <option value="Perdida">Perdida</option>
+                                    <option value="Em espera">Em espera</option>
+                                    <option value="Resolvida">Resolvida</option>
+                                </select>
+                            </div>
+
+                            <div class="col-md-3">
+                                <select id="filterAgent" class="form-select">
+                                    <option value="">Todos os agentes</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="table-responsive">
+                            <table class="table align-middle table-hover">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>Cliente</th>
+                                        <th>Número</th>
+                                        <th>Tipo</th>
+                                        <th>Estado</th>
+                                        <th>Espera</th>
+                                        <th>Duração</th>
+                                        <th>Agente</th>
+                                        <th>Data</th>
+                                        <th>Satisfação</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="callsTableBody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+
                 </div>
             </section>
 
-            <!-- KANBAN -->
-            <section class="kanban-section">
-                <div class="container-fluid">
-                    <div class="text-center mb-5">
-                        <h2 class="section-title">Quadro Kanban</h2>
-                        <p class="text-muted">Acompanha o estado das tuas tarefas.</p>
+
+            <!-- MODAL TAREFA -->
+            <div id="taskModal" class="task-modal-overlay d-none">
+                <div class="task-modal-box">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h4 id="modalTitle" class="mb-0">Nova tarefa</h4>
+                        <button type="button" id="closeTaskModal" class="btn btn-sm btn-outline-secondary">
+                            <i class="bi bi-x-lg"></i>
+                        </button>
                     </div>
 
-                    <div class="row g-4">
-                        <div class="col-md-4">
-                            <div class="kanban-column">
-                                <h4 class="text-center">To-Do</h4>
-
-                                <div id="todoList">
-                                    <div class="task-card task-todo">
-                                        <strong>Tarefa 1</strong>
-                                        Preparar relatório mensal
-                                    </div>
-
-                                    <div class="task-card task-todo">
-                                        <strong>Tarefa 2</strong>
-                                        Reunião com a equipa
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="col-md-4">
-                            <div class="kanban-column">
-                                <h4 class="text-center">Doing</h4>
-
-                                <div id="doingList">
-                                    <div class="task-card task-doing">
-                                        <strong>Tarefa 3</strong>
-                                        Desenvolvimento do website
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="col-md-4">
-                            <div class="kanban-column">
-                                <h4 class="text-center">Done</h4>
-
-                                <div id="doneList">
-                                    <div class="task-card task-done">
-                                        <strong>Tarefa 4</strong>
-                                        Atualização da base de dados
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </section>
-        </div>
-
-       <!-- DASHBOARD CALL CENTER -->
-        <section class="py-4">
-            <div class="container">
-
-            <div class="dashboard-header mb-4">
-                <div>
-                    <h1 class="fw-bold mb-1">Dashboard</h1>
-                    <p class="text-muted mb-0">Visão geral do desempenho diário das chamadas</p>
-                </div>
-                <div class="dashboard-user">
-                    <span class="badge bg-primary-subtle text-primary-emphasis fs-6 px-3 py-2">
-                        <i class="bi bi-person-circle me-1"></i>
-                        <span id="userEmail">Utilizador</span>
-                    </span>
-                </div>
-            </div>
-
-            <!-- MÉTRICAS -->
-            <div class="row g-4 mb-4">
-
-                <div class="col-sm-6 col-xl-3">
-                    <div class="metric-card">
-                        <div class="metric-icon bg-primary-subtle text-primary">
-                            <i class="bi bi-telephone-inbound-fill"></i>
-                        </div>
-                        <div>
-                            <p class="metric-label">Chamadas Inbound</p>
-                            <h3 id="inboundCount" class="metric-value">0</h3>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-sm-6 col-xl-3">
-                    <div class="metric-card">
-                        <div class="metric-icon bg-warning-subtle text-warning">
-                            <i class="bi bi-telephone-outbound-fill"></i>
-                        </div>
-                        <div>
-                            <p class="metric-label">Chamadas Outbound</p>
-                            <h3 id="outboundCount" class="metric-value">0</h3>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-sm-6 col-xl-3">
-                    <div class="metric-card">
-                        <div class="metric-icon bg-info-subtle text-info">
-                            <i class="bi bi-hourglass-split"></i>
-                        </div>
-                        <div>
-                            <p class="metric-label">Tempo médio de espera</p>
-                            <h3 id="avgWait" class="metric-value">0s</h3>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-sm-6 col-xl-3">
-                    <div class="metric-card">
-                        <div class="metric-icon bg-success-subtle text-success">
-                            <i class="bi bi-star-fill"></i>
-                        </div>
-                        <div>
-                            <p class="metric-label">Satisfação do cliente</p>
-                            <h3 id="avgSatisfaction" class="metric-value">0</h3>
-                        </div>
-                    </div>
-                </div>
-
-            </div>
-
-            <div class="row g-4 mb-4">
-
-                <div class="col-sm-6 col-xl-3">
-                    <div class="metric-card">
-                        <div class="metric-icon bg-success-subtle text-success">
-                            <i class="bi bi-check-circle-fill"></i>
-                        </div>
-                        <div>
-                            <p class="metric-label">Chamadas atendidas</p>
-                            <h3 id="answeredCount" class="metric-value">0</h3>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-sm-6 col-xl-3">
-                    <div class="metric-card">
-                        <div class="metric-icon bg-danger-subtle text-danger">
-                            <i class="bi bi-x-circle-fill"></i>
-                        </div>
-                        <div>
-                            <p class="metric-label">Chamadas perdidas</p>
-                            <h3 id="missedCount" class="metric-value">0</h3>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-sm-6 col-xl-3">
-                    <div class="metric-card">
-                        <div class="metric-icon bg-secondary-subtle text-secondary">
-                            <i class="bi bi-telephone-fill"></i>
-                        </div>
-                        <div>
-                            <p class="metric-label">Total de chamadas</p>
-                            <h3 id="totalCalls" class="metric-value">0</h3>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-sm-6 col-xl-3">
-                    <div class="metric-card">
-                        <div class="metric-icon bg-dark-subtle text-dark">
-                            <i class="bi bi-clock-history"></i>
-                        </div>
-                        <div>
-                            <p class="metric-label">Duração média</p>
-                            <h3 id="avgDuration" class="metric-value">0m</h3>
-                        </div>
-                    </div>
-                </div>
-
-            </div>
-
-            <!-- GRÁFICOS -->
- <div class="row g-4 mb-4">
-
-                    <div class="col-lg-8">
-                        <div class="dashboard-card h-100">
-                            <div class="card-header-custom">
-                                <h4>Chamadas por dia</h4>
-                                <span class="mini-chip">Últimos 7 dias</span>
-                            </div>
-                            <canvas id="callsPerDayChart"></canvas>
-                        </div>
+                    <div class="mb-3">
+                        <label for="taskTitulo" class="form-label">Título</label>
+                        <input type="text" id="taskTitulo" class="form-control"
+                            placeholder="Ex: Preparar relatório mensal">
                     </div>
 
-                    <div class="col-lg-4">
-                        <div class="dashboard-card h-100">
-                            <div class="card-header-custom">
-                                <h4>Atendidas vs Perdidas</h4>
-                                <span class="mini-chip">Hoje</span>
-                            </div>
-                            <canvas id="callStatusChart"></canvas>
-                        </div>
+                    <div class="mb-3">
+                        <label for="taskDescricao" class="form-label">Descrição</label>
+                        <textarea id="taskDescricao" class="form-control" rows="3"
+                            placeholder="Descrição da tarefa"></textarea>
                     </div>
 
-                </div>
-
-                <!-- AGENTES + RESUMO -->
-                <div class="row g-4 mt-4 mb-4">
-
-                    <div class="col-lg-6">
-                        <div class="dashboard-card h-100">
-                            <div class="card-header-custom">
-                                <h4>Agentes</h4>
-                                <span class="mini-chip">Desempenho</span>
-                            </div>
-                            <div id="agentsList" class="agents-list"></div>
-                        </div>
-                    </div>
-
-                    <div class="col-lg-6">
-                        <div class="dashboard-card h-100">
-                            <div class="card-header-custom">
-                                <h4>Resumo do dia</h4>
-                                <span class="mini-chip">Automático</span>
-                            </div>
-                            <div id="dailySummary" class="summary-box"></div>
-                        </div>
-                    </div>
-
-                </div>
-
-                <!-- HISTÓRICO DE CHAMADAS -->
-                <div class="dashboard-card mt-4">
-                    <div class="card-header-custom">
-                        <h4>Histórico de chamadas</h4>
-                        <span class="mini-chip">Dados simulados</span>
-                    </div>
-
-                    <div class="row g-3 mb-4">
-                        <div class="col-md-3">
-                            <input type="text" id="searchInput" class="form-control" placeholder="Pesquisar cliente ou número">
-                        </div>
-
-                        <div class="col-md-3">
-                            <select id="filterType" class="form-select">
-                                <option value="">Todos os tipos</option>
-                                <option value="inbound">Inbound</option>
-                                <option value="outbound">Outbound</option>
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label for="taskEstado" class="form-label">Estado</label>
+                            <select id="taskEstado" class="form-select">
+                                <option value="todo">To-Do</option>
+                                <option value="doing">Doing</option>
+                                <option value="done">Done</option>
                             </select>
                         </div>
 
-                        <div class="col-md-3">
-                            <select id="filterStatus" class="form-select">
-                                <option value="">Todos os estados</option>
-                                <option value="Atendida">Atendida</option>
-                                <option value="Perdida">Perdida</option>
-                                <option value="Em espera">Em espera</option>
-                                <option value="Resolvida">Resolvida</option>
-                            </select>
-                        </div>
-
-                        <div class="col-md-3">
-                            <select id="filterAgent" class="form-select">
-                                <option value="">Todos os agentes</option>
+                        <div class="col-md-6">
+                            <label for="taskPrioridade" class="form-label">Prioridade</label>
+                            <select id="taskPrioridade" class="form-select">
+                                <option value="alta">Alta</option>
+                                <option value="media">Média</option>
+                                <option value="baixa">Baixa</option>
                             </select>
                         </div>
                     </div>
 
-                    <div class="table-responsive">
-                        <table class="table align-middle table-hover">
-                            <thead class="table-light">
-                                <tr>
-                                    <th>Cliente</th>
-                                    <th>Número</th>
-                                    <th>Tipo</th>
-                                    <th>Estado</th>
-                                    <th>Espera</th>
-                                    <th>Duração</th>
-                                    <th>Agente</th>
-                                    <th>Data</th>
-                                    <th>Satisfação</th>
-                                </tr>
-                            </thead>
-                            <tbody id="callsTableBody"></tbody>
-                        </table>
+                    <div class="mt-3">
+                        <label for="taskData" class="form-label">Data</label>
+                        <input type="date" id="taskData" class="form-control">
+                    </div>
+
+                    <div class="d-flex justify-content-end gap-2 mt-4">
+                        <button type="button" id="cancelTaskBtn" class="btn btn-secondary">Cancelar</button>
+                        <button type="button" id="saveTaskBtn" class="btn btn-dark">Guardar</button>
                     </div>
                 </div>
-
             </div>
-        </section>
+            <div class="app-content">   </div>
 
     </main>
 
