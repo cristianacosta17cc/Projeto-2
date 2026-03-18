@@ -63,21 +63,53 @@
                 <a target="_blank" href="https://www.linkedin.com/in/cristiana-dionísio-043726255">LinkedIn</a>
             </p>
 
-            <!-- localização-->
-            <iframe
-                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3060.0875292100927!2d-7.459507723318315!3d39.917057371524386!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd3d42b83567f12d%3A0xaa7f9a4faec07d9a!2sR.%20das%20Casas%20Novas%2C%206005-035%20Alcains!5e0!3m2!1spt-PT!2spt!4v1773501890705!5m2!1spt-PT!2spt"
-                width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy"
-                referrerpolicy="no-referrer-when-downgrade"></iframe>
-            <!-- FOOTER -->
+            <!-- Localização e Formulário -->
+            <div class="mapa-formulario-container">
+                <!-- localização -->
+                <div class="mapa-wrapper">
+                    <iframe
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3060.0875292100927!2d-7.459507723318315!3d39.917057371524386!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd3d42b83567f12d%3A0xaa7f9a4faec07d9a!2sR.%20das%20Casas%20Novas%2C%206005-035%20Alcains!5e0!3m2!1spt-PT!2spt!4v1773501890705!5m2!1spt-PT!2spt"
+                        width="100%" height="850" style="border:0;" allowfullscreen="" loading="lazy"
+                        referrerpolicy="no-referrer-when-downgrade"></iframe>
+                </div>
+
+                <!-- Formulário de Contacto -->
+                <div class="formulario-wrapper">
+                    <h2 class="titulo-formulario">Envie-nos uma Mensagem</h2>
+                    <form id="formulario-contacto" class="form-contacto">
+                        <div class="mb-3">
+                            <label for="nome" class="form-label">Nome </label>
+                            <input type="text" class="form-control" id="nome" name="nome"  placeholder="Cristiana Dionísio" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="email" class="form-label">Email </label> 
+                            <input type="email" class="form-control" id="email" name="email" placeholder=" cristianacosta17.cc@gmail.com" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="telefone" class="form-label">Telefone</label>
+                            <input type="tel" class="form-control" id="telefone" name="telefone" placeholder="+351 910 717 478" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="assunto" class="form-label">Assunto </label>
+                            <input type="text" class="form-control" id="assunto" name="assunto" placeholder="Informações sobre o serviço" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="mensagem" class="form-label">Mensagem </label>
+                            <textarea class="form-control" id="mensagem" name="mensagem" rows="4" placeholder="Gostaria de obter mais informações sobre seus serviços" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-form">Enviar</button>
+                    </form>
+                </div>
+            </div>  
+
+         <!-- FOOTER -->           
     </main>
     <footer class="footer-custom py-4 text-center">
         <div class="container-fluid">
             <img src="../img/mini_logo.png" alt="Logo Task Manager" height="28">
-            <p class="mt-2 mb-0">Developed by Cristiana Dionísio © 2026</p>
+            <p class="mt-2 mb-0">Developed by Cristiana Dionísio ©️ 2026</p>
         </div>
     </footer>
 </body>
-
-
 
 </html>
