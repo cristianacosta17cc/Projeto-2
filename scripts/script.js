@@ -110,8 +110,8 @@ async function eliminarTarefa(id) {
   try {
     const resposta = await fetch("../api/tarefas.php", {
       action: "delete",
-    method: "POST",
-    id: id,
+      method: "POST",
+      id: id,
       headers: {
         "Content-Type": "application/json",
       },
@@ -126,7 +126,7 @@ async function eliminarTarefa(id) {
     } else {
       alert(
         "Erro ao eliminar da base de dados: " +
-          (resultado.error || "Erro desconhecido"),
+        (resultado.error || "Erro desconhecido"),
       );
     }
   } catch (erro) {
